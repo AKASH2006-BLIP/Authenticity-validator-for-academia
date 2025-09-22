@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate Validator - Government of Jharkhand</title>
+    <style>
+        /* All of the CSS from style.css goes here */
+        /* It will style both the public page and the admin login page */
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; margin: 0; padding: 0; background-color: #f0f2f5; color: #333; line-height: 1.6; }
+        header { background-color: #ffffff; padding: 15px 50px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; }
+        .logo img { height: 40px; margin-right: 10px; }
+        .logo span { font-size: 1.5em; font-weight: bold; color: #2c3e50; }
+        nav ul { list-style: none; margin: 0; padding: 0; display: flex; }
+        nav ul li { margin-left: 20px; }
+        nav ul a { text-decoration: none; color: #555; font-weight: 500; transition: color 0.3s ease; }
+        nav ul a:hover { color: #007bff; }
+        .hero-section { background-color: #007bff; color: #ffffff; text-align: center; padding: 150px 20px; background-image: linear-gradient(to right, #007bff, #0056b3); }
+        .hero-section h1 { font-size: 3em; margin-bottom: 20px; }
+        .hero-section p { font-size: 1.2em; max-width: 700px; margin: 0 auto 30px; }
+        .actions button { background-color: #ffffff; color: #007bff; border: none; padding: 12px 25px; margin: 0 10px; border-radius: 25px; font-size: 1em; font-weight: bold; cursor: pointer; transition: background-color 0.3s ease, color 0.3s ease; }
+        .actions button:hover { background-color: #e2e6ea; color: #0056b3; }
+        #verification-result { margin-top: 25px; padding: 20px; background-color: rgba(255, 255, 255, 0.2); border-radius: 8px; display: none; color: #ffffff; font-weight: 500; }
+        #verification-result.success { background-color: #28a745; }
+        #verification-result.error { background-color: #dc3545; }
+        .login-container { display: flex; justify-content: center; align-items: center; height: 100vh; background: linear-gradient(to bottom right, #2c3e50, #34495e); }
+        .login-card { background-color: #222e3e; padding: 40px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3); text-align: center; width: 350px; color: #f0f2f5; }
+        .logo-circle img { height: 60px; background-color: #007bff; padding: 10px; border-radius: 50%; margin-bottom: 20px; }
+        .login-card h2 { font-size: 2em; margin-bottom: 5px; }
+        .login-card p { color: #aaa; margin-bottom: 30px; }
+        .login-card form input { width: calc(100% - 20px); padding: 10px; margin-bottom: 15px; border-radius: 5px; border: 1px solid #444; background-color: #333f4e; color: #fff; }
+        .login-card form button { width: 100%; background-color: #007bff; color: #fff; border: none; padding: 12px; border-radius: 5px; font-size: 1em; cursor: pointer; transition: background-color 0.3s ease; }
+        .login-card form button:hover { background-color: #0056b3; }
+        .demo-creds { font-size: 0.8em; color: #777; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="/your-logo.png" alt="Logo">
+                <span>Certificate Validator</span>
+            </div>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/admin/login.html">Admin</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="main-content">
+        </main>
+
+    <script>
+        // This JavaScript will determine which page to show based on the URL path.
+        document.addEventListener('DOMContentLoaded', () => {
+            const path = window.location.pathname;
+            const mainContent = document.getElementById('main-content');
+            
+            if (path.includes('/admin')) {
+                // Load admin content
+                mainContent.innerHTML = `
+                    <div class="login-container">
+                        <div class="login-card">
+                            <div class="logo-circle">
+                                <img src="/admin-logo.svg" alt="Admin Logo">
+                            </div>
+                            <h2>Admin Login</h2>
+                            <p>Certificate Validator - Government of Jharkhand</p>
+                            <form id="login-form" action="/admin_login" method="post">
+                                <input type="email" name="email" id="email" placeholder="Email" required>
+                                <input type="password" name="password" id="password" placeholder="Password" required>
+                                <button type="submit">Sign In</button>
+                                <div id="login-message"></div>
+                                <p class="demo-creds">Demo credentials: admin@jharkhand.gov.in / admin123</p>
+                            </form>
+                        </div>
+                    </div>
+                `;
+            } else {
+                // Load public content (index.html)
+                mainContent.innerHTML = `
+                    <div class="hero-section">
+                        <div class="content">
+                            <h1>Verify Academic Credentials Instantly</h1>
+                            <p>Powered by Blockchain & AI for Trustworthy Verification. Secure authentic academic certificates with cutting-edge technology.</p>
+                            <div class="actions">
+                                <button onclick="document.getElementById('file-input').click()">Verify Certificate</button>
+                                <input type="file" id="file-input" style="display:none;" onchange="handleFileChange(event)">
+                                <button onclick="showHowItWorks()">Learn How It Works</button>
+                            </div>
+                            <div id="verification-result"></div>
+                        </div>
+                    </div>
+                `;
+            }
+        });
+
+        // The JavaScript functions for the public page remain the same
+        async function handleFileChange(event) {
+            const file = event.target.files[0];
+            const resultDiv = document.getElementById('verification-result');
+            
+            if (!file) {
+                resultDiv.innerHTML = 'Please select a file to upload.';
+                resultDiv.className = 'error';
+                resultDiv.style.display = 'block';
+                return;
+            }
+
+            resultDiv.innerHTML = 'Verifying certificate...';
+            resultDiv.className = '';
+            resultDiv.style.display = 'block';
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                const response = await fetch('/api/verify', {
+                    method: 'POST',
+                    body: formData,
+                    cache: 'no-store'
+                });
+
+                // Tolerant parse: prefer JSON; fallback to raw text
+                let data;
+                let raw = await response.text();
+                try { data = JSON.parse(raw); } catch { data = { status: 'Invalid', message: raw || 'Unknown server response' }; }
+
+                if (response.ok) {
+                    if (data.status === 'Authentic') {
+                        resultDiv.innerHTML = `
+                            <strong>✅ ${data.status}</strong><br>
+                            ${data.message}
+                            ${data.details ? `<br><br><strong>Certificate Details:</strong><br>
+                            Student: ${data.details.student_name}<br>
+                            Roll Number: ${data.details.roll_number}<br>
+                            Institution: ${data.details.institution_id}<br>
+                            Degree: ${data.details.degree}<br>
+                            Year: ${data.details.examination_year}<br>
+                            Certificate: ${data.details.certificate_number}` : ''}
+                        `;
+                        resultDiv.className = 'success';
+                    } else if (data.status === 'Fraud') {
+                        resultDiv.innerHTML = `
+                            <strong>❌ ${data.status}</strong><br>
+                            ${data.message}
+                        `;
+                        resultDiv.className = 'error';
+                    } else {
+                        resultDiv.innerHTML = `
+                            <strong>❌ Invalid</strong><br>
+                            ${data.message || 'Certificate not verified.'}
+                        `;
+                        resultDiv.className = 'error';
+                    }
+                } else {
+                    resultDiv.innerHTML = `<strong>Error:</strong> ${data.message || raw || 'Unexpected error'}`;
+                    resultDiv.className = 'error';
+                }
+            } catch (error) {
+                console.error('Network or server error:', error);
+                resultDiv.innerHTML = 'An unexpected error occurred. Please try again.';
+                resultDiv.className = 'error';
+            }
+        }
+
+        function showHowItWorks() {
+            alert(`How Certificate Validation Works:
+1) Upload certificate image
+2) Text extracted via OCR.space
+3) Strict match against reference record in database
+4) Result:
+   - Authentic: only when reference certificate matches
+   - Fraud: all other uploads`);
+        }
+    </script>
+</body>
+</html>
